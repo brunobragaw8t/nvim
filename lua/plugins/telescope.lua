@@ -66,5 +66,6 @@ return {
     vim.keymap.set("n", "<Leader>fc", function()
       builtin.find_files({ cwd = vim.fn.stdpath("config") })
     end, { desc = "[F]ind [C]onfig files" })
+    vim.keymap.set("n", "<Leader>ft", builtin.colorscheme, { desc = "[F]ind [T]hemes" })
   end,
 }
