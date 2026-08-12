@@ -26,6 +26,13 @@ return {
         map("gd", require("telescope.builtin").lsp_definitions, "Go to definition(s)")
         map("gD", vim.lsp.buf.declaration, "Go to declaration")
         map("grr", require("telescope.builtin").lsp_references, "vim.lsp.buf.references using Telescope")
+        map("gvr", function()
+          local filename = vim.fn.fnamemodify(vim.fn.expand("%"), ":t:r")
+          require("telescope.builtin").live_grep({
+            default_text = "<" .. filename,
+            prompt_title = "Vue References",
+          })
+        end, "Vue references by file name")
         --  Useful when your language has ways of declaring types without an actual implementation.
         -- map('gi', require('telescope.builtin').lsp_implementations, 'Open implementations using Telescope')
         map("gs", require("telescope.builtin").lsp_document_symbols, "vim.lsp.buf.document_symbol using Telescope")
