@@ -33,6 +33,7 @@ return {
       typescriptreact = { "oxfmt", "prettierd" },
       vue = { "prettierd" },
       css = { "oxfmt", "prettierd" },
+      markdown = { "prettierd" },
       -- Conform can run multiple formatters sequentially
       -- python = { "isort", "black" },
     },
