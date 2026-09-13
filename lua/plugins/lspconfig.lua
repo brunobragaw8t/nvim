@@ -169,6 +169,7 @@ return {
       "stylua",
       "prettierd",
       "oxfmt",
+      "mdformat",
       "vue_ls", -- LSP listed here because it's not set in servers table
       "vtsls", -- LSP listed here because it's not set in servers table
     })

@@ -33,6 +33,7 @@ return {
       typescriptreact = { "oxfmt", "prettierd" },
       vue = { "prettierd" },
       css = { "oxfmt", "prettierd" },
+      markdown = { "mdformat" },
       -- Conform can run multiple formatters sequentially
       -- python = { "isort", "black" },
     },
@@ -42,6 +43,9 @@ return {
       },
       oxfmt = {
         require_cwd = true,
+      },
+      mdformat = {
+        args = { "--number", "--wrap", "80", "-" },
       },
     },
   },
