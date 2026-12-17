@@ -26,7 +26,8 @@ return {
       --
       -- :h blink-cmp-config-keymap for more info
       preset = "default",
-      -- ['<C-n>'] = { 'show', 'fallback' },
+      ["<C-n>"] = { "show", "select_next", "fallback" },
+      ["<C-space>"] = {},
     },
 
     appearance = {
