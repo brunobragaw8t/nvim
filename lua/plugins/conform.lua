@@ -45,7 +45,7 @@ return {
         require_cwd = true,
       },
       mdformat = {
-        args = { "--number", "--wrap", "80", "-" },
+        args = { "--extensions", "front_matters", "--number", "--wrap", "80", "-" },
       },
     },
   },
