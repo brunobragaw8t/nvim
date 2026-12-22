@@ -27,6 +27,7 @@ return {
     end,
     formatters_by_ft = {
       lua = { "stylua" },
+      rust = { "rustfmt" },
       json = { "oxfmt", "prettierd" },
       javascript = { "oxfmt", "prettierd" },
       typescript = { "oxfmt", "prettierd" },

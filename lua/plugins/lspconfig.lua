@@ -41,8 +41,18 @@ return {
           require("telescope.builtin").lsp_dynamic_workspace_symbols,
           "vim.lsp.buf.document_symbol on whole workspace using Telescope"
         )
-        map("`", "<Cmd>lua vim.diagnostic.jump({ count = 1, float = true })<CR>", "Go to next diagnostic")
-        map("~", "<Cmd>lua vim.diagnostic.jump({ count = -1, float = true })<CR>", "Go to previous diagnostic")
+        local function jump_diagnostic(count)
+          return function()
+            vim.diagnostic.jump({
+              count = count,
+              on_jump = function(_, bufnr)
+                vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+              end,
+            })
+          end
+        end
+        map("`", jump_diagnostic(1), "Go to next diagnostic")
+        map("~", jump_diagnostic(-1), "Go to previous diagnostic")
 
         local client = vim.lsp.get_client_by_id(event.data.client_id)
 
@@ -161,7 +171,14 @@ return {
       },
       cssls = {},
       jsonls = {},
-      taplo = {},
+      tombi = {},
+      rust_analyzer = {
+        settings = {
+          ["rust-analyzer"] = {
+            check = { command = "clippy" },
+          },
+        },
+      },
       eslint = {},
       tailwindcss = {},
       ols = {},
@@ -182,19 +199,11 @@ return {
     })
     require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
-    require("mason-lspconfig").setup({
-      ensure_installed = {}, -- explicitly set to an empty table (installs populated above via mason-tool-installer)
-      automatic_installation = false,
-      handlers = {
-        function(server_name)
-          local server = servers[server_name] or {}
-          -- This handles overriding only values explicitly passed
-          -- by the server configuration abovej `local servers =`.
-          server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-          require("lspconfig")[server_name].setup(server)
-        end,
-      },
-    })
+    for name, server in pairs(servers) do
+      server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
+      vim.lsp.config(name, server)
+    end
+    require("mason-lspconfig").setup({ automatic_enable = { exclude = { "taplo" } } })
 
     local vue_language_server_path = vim.fn.stdpath("data")
       .. "/mason/packages/vue-language-server/node_modules/@vue/language-server"
